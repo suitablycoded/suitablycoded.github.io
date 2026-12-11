@@ -23,9 +23,30 @@
 <div class="wrap">
 <p class="eyebrow">Freelance software</p>
 <h1>Working software for small businesses: automations, small web apps and data clean-up tools.</h1>
-<p class="lede">Below are three finished sample projects. Each one runs. Open the demo, read the output, then see how it is built and run.</p>
+<p class="lede">Below is a client job that is live, then three finished sample projects. Each sample runs. Open the demo, read the output, then see how it is built and run.</p>
 <p class="actions"><a class="btn btn-primary" href="mailto:suitablycoded@gmail.com">Email Suitably Coded</a></p>
 </div>
+</section>
+<section id="clients" class="wrap section" aria-labelledby="clients-h">
+<h2 id="clients-h">Client work</h2>
+<article class="client">
+<p class="kind">Automation, client job</p>
+<h3>Guest email, handled automatically</h3>
+<p><a href="https://lucialodge.com/">Lucia Lodge</a>, a historic oceanfront lodge on Highway 1, Big Sur, California. Live since 9 December 2026.</p>
+<p>The lodge&#x27;s guest email ran through a script inside Outlook, on a PC that stayed switched on just for email.</p>
+<h4>What it does</h4>
+<ul><li>Replies to guest questions sent to the info@ addresses, with the guest&#x27;s message quoted underneath.</li><li>Sends a short “message received” reply to guests on the property who write to help@ or afterhours@.</li><li>When a booking for today or tomorrow arrives from the booking system, forwards it to the staff list and emails the guest a welcome with their room&#x27;s lockbox code.</li><li>Leaves newsletters and automatic emails alone, and replies to each sender at most once an hour.</li><li>Acts on a booking email only when the booking system&#x27;s digital seal checks out, so a faked email can&#x27;t get a lockbox code.</li><li>Checks each mailbox on its own, so one slow mail server doesn&#x27;t hold up the rest.</li></ul>
+<p>A Windows program that runs in the background as a service, with an installer. Staff use it in a web browser: a dashboard, every email sent, a searchable log, settings for codes and staff lists, and a test mode that sends everything to one address while it&#x27;s checked. Built with Python.</p>
+<p>The new program runs on a PC at the lodge, so the computer that was kept on for the Outlook script can be retired.</p>
+<figure class="shot">
+<a href="assets/img/lucia-lodge-1.jpg"><img src="assets/img/lucia-lodge-1.jpg" srcset="assets/img/lucia-lodge-1-sm.jpg 640w, assets/img/lucia-lodge-1.jpg 1200w" sizes="(min-width: 1000px) 920px, 100vw" width="1200" height="1331" alt="The dashboard: today&#x27;s counts of auto-replies and arrivals emails, each mailbox with its last check and status, and recent activity showing replies sent, welcomes with room codes, and a newsletter left unanswered." loading="lazy"></a>
+<figcaption>The dashboard: today&#x27;s counts of auto-replies and arrivals emails, each mailbox with its last check and status, and recent activity showing replies sent, welcomes with room codes, and a newsletter left unanswered.</figcaption>
+</figure><figure class="shot">
+<a href="assets/img/lucia-lodge-2.jpg"><img src="assets/img/lucia-lodge-2.jpg" srcset="assets/img/lucia-lodge-2-sm.jpg 640w, assets/img/lucia-lodge-2.jpg 1200w" sizes="(min-width: 1000px) 920px, 100vw" width="1200" height="1069" alt="The settings page: test or live mode, which jobs are on, the per-sender reply limit, lockbox codes for rooms 1 to 10, and the staff lists." loading="lazy"></a>
+<figcaption>The settings page: test or live mode, which jobs are on, the per-sender reply limit, lockbox codes for rooms 1 to 10, and the staff lists.</figcaption>
+</figure>
+<p class="note">Screenshots are from the program&#x27;s demo mode, with made-up guests, example addresses and placeholder codes. No real guest data is shown.</p>
+</article>
 </section>
 <section id="work" class="wrap section" aria-labelledby="work-h">
 <h2 id="work-h">Three sample projects</h2>

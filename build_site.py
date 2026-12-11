@@ -23,9 +23,8 @@ HOW_A_JOB_RUNS = [
     ("A working demo first, where the job allows",
      "For most small jobs you see a short working demo of your own task with the proposal, before you commit. If it needs your private data or systems, you get a clear plan and a sample instead."),
     ("Fixed price", "The price is fixed and agreed up front where the job allows it."),
-    ("Tests, README and source",
-     "Every delivery comes with tests, a plain-English README and the source code."),
-    ("You own the code", "The code is yours."),
+    ("Tests and a README",
+     "Every delivery comes with tests and a plain-English README."),
 ]
 
 
@@ -152,6 +151,36 @@ def figure(p, i, up, sizes="(min-width: 1000px) 920px, 100vw"):
 </figure>"""
 
 
+def client_work(site):
+    jobs = site.get("client_work") or []
+    if not jobs:
+        return ""
+    out = []
+    for c in jobs:
+        did = "".join(f"<li>{e(x)}</li>" for x in c["did"])
+        shots = "".join(
+            f"""<figure class="shot">
+<a href="assets/img/lucia-lodge-{s['n']}.jpg"><img src="assets/img/lucia-lodge-{s['n']}.jpg" srcset="assets/img/lucia-lodge-{s['n']}-sm.jpg 640w, assets/img/lucia-lodge-{s['n']}.jpg 1200w" sizes="(min-width: 1000px) 920px, 100vw" width="{s['w']}" height="{s['h']}" alt="{e(s['alt'])}" loading="lazy"></a>
+<figcaption>{e(s['alt'])}</figcaption>
+</figure>""" for s in c.get("shots", []))
+        out.append(f"""<article class="client">
+<p class="kind">{e(c['kind'])}</p>
+<h3>{e(c['title'])}</h3>
+<p><a href="{e(c['client_url'])}">{e(c['client'])}</a>, {e(c['where'])}. {e(c['status'])}</p>
+<p>{e(c['before'])}</p>
+<h4>What it does</h4>
+<ul>{did}</ul>
+<p>{e(c['how'])}</p>
+<p>{e(c['after'])}</p>
+{shots}
+<p class="note">{e(c.get('shots_note', ''))}</p>
+</article>""")
+    return f"""<section id="clients" class="wrap section" aria-labelledby="clients-h">
+<h2 id="clients-h">Client work</h2>
+{chr(10).join(out)}
+</section>"""
+
+
 def build_home(site, projects):
     cards = []
     for p in projects:
@@ -181,10 +210,11 @@ def build_home(site, projects):
 <div class="wrap">
 <p class="eyebrow">Freelance software</p>
 <h1>{e(site['tagline'])}</h1>
-<p class="lede">Below are three finished sample projects. Each one runs. Open the demo, read the output, then see how it is built and run.</p>
+<p class="lede">{"Below is a client job that is live, then three finished sample projects. " if site.get("client_work") else "Below are three finished sample projects. "}Each sample runs. Open the demo, read the output, then see how it is built and run.</p>
 {contact}
 </div>
 </section>
+{client_work(site)}
 <section id="work" class="wrap section" aria-labelledby="work-h">
 <h2 id="work-h">Three sample projects</h2>
 <div class="cards">

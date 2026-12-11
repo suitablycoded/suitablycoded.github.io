@@ -61,5 +61,41 @@
       "card_alt": "Close-up of the clean-up report: tiles for 600 rows in, 515 clean contacts out and 33 rejected, with a line checking that the counts add up.",
       "readme_summary": "A command-line tool that turns a messy contact spreadsheet into a file a CRM will accept. It fixes names, emails, UK phone numbers, dates and postcodes, merges exact duplicates, flags likely ones for a person to decide, sets aside rows with no way to contact anyone, and writes a report counting every change. Built with Python and openpyxl."
     }
+  ],
+  "client_work": [
+    {
+      "client": "Lucia Lodge",
+      "client_url": "https://lucialodge.com/",
+      "where": "a historic oceanfront lodge on Highway 1, Big Sur, California",
+      "title": "Guest email, handled automatically",
+      "kind": "Automation, client job",
+      "status": "Live since 9 December 2026.",
+      "before": "The lodge's guest email ran through a script inside Outlook, on a PC that stayed switched on just for email.",
+      "did": [
+        "Replies to guest questions sent to the info@ addresses, with the guest's message quoted underneath.",
+        "Sends a short “message received” reply to guests on the property who write to help@ or afterhours@.",
+        "When a booking for today or tomorrow arrives from the booking system, forwards it to the staff list and emails the guest a welcome with their room's lockbox code.",
+        "Leaves newsletters and automatic emails alone, and replies to each sender at most once an hour.",
+        "Acts on a booking email only when the booking system's digital seal checks out, so a faked email can't get a lockbox code.",
+        "Checks each mailbox on its own, so one slow mail server doesn't hold up the rest."
+      ],
+      "how": "A Windows program that runs in the background as a service, with an installer. Staff use it in a web browser: a dashboard, every email sent, a searchable log, settings for codes and staff lists, and a test mode that sends everything to one address while it's checked. Built with Python.",
+      "after": "The new program runs on a PC at the lodge, so the computer that was kept on for the Outlook script can be retired.",
+      "shots": [
+        {
+          "n": 1,
+          "w": 1200,
+          "h": 1331,
+          "alt": "The dashboard: today's counts of auto-replies and arrivals emails, each mailbox with its last check and status, and recent activity showing replies sent, welcomes with room codes, and a newsletter left unanswered."
+        },
+        {
+          "n": 2,
+          "w": 1200,
+          "h": 1069,
+          "alt": "The settings page: test or live mode, which jobs are on, the per-sender reply limit, lockbox codes for rooms 1 to 10, and the staff lists."
+        }
+      ],
+      "shots_note": "Screenshots are from the program's demo mode, with made-up guests, example addresses and placeholder codes. No real guest data is shown."
+    }
   ]
 }
