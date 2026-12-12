@@ -68,7 +68,7 @@
       "client_url": "https://lucialodge.com/",
       "where": "a historic oceanfront lodge on Highway 1, Big Sur, California",
       "title": "Guest email, handled automatically",
-      "kind": "Automation, client job",
+      "kind": "Automation",
       "status": "Live since 9 December 2026.",
       "before": "The lodge's guest email ran through a script inside Outlook, on a PC that stayed switched on just for email.",
       "did": [
@@ -86,16 +86,20 @@
           "n": 1,
           "w": 1200,
           "h": 1331,
-          "alt": "The dashboard: today's counts of auto-replies and arrivals emails, each mailbox with its last check and status, and recent activity showing replies sent, welcomes with room codes, and a newsletter left unanswered."
+          "alt": "The dashboard: today's counts of auto-replies and arrivals emails, each mailbox with its last check and status, and recent activity showing replies sent, welcomes with room codes, and a newsletter left unanswered.",
+          "caption": "The dashboard"
         },
         {
           "n": 2,
           "w": 1200,
           "h": 1069,
-          "alt": "The settings page: test or live mode, which jobs are on, the per-sender reply limit, lockbox codes for rooms 1 to 10, and the staff lists."
+          "alt": "The settings page: test or live mode, which jobs are on, the per-sender reply limit, lockbox codes for rooms 1 to 10, and the staff lists.",
+          "caption": "The settings page"
         }
       ],
-      "shots_note": "Screenshots are from the program's demo mode, with made-up guests, example addresses and placeholder codes. No real guest data is shown."
+      "shots_note": "Screenshots are from the program's demo mode, with made-up guests, example addresses and placeholder codes. No real guest data is shown.",
+      "quote": "Excellent developer. Polite, concise, timely. 10 out of 10. Our app turned out better than we could ever have expected.",
+      "quote_by": "Lucia Lodge, rated 5.0 out of 5 on Upwork"
     }
   ]
 }

@@ -143,8 +143,7 @@ h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
 
 .band { background: var(--band); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: 1fr; counter-reset: step; }
-@media (min-width: 700px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
 .steps li { counter-increment: step; border-top: 3px solid var(--accent); padding-top: 1rem; }
 .steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--mono); color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; }
 .steps p { margin: 0; color: var(--muted); }
@@ -288,10 +287,34 @@ h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
 [data-skin] .btn { border-radius: var(--pill); }
 @media (forced-colors: active) { [data-skin] .hero-3d h1 { background: none; } }
 
-/* Client work: one panel per live client job */
-.client { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.5rem 0.5rem; max-width: 60rem; }
-.client h3 { margin-top: 0.35rem; }
+/* Client work: one closed entry per job. The whole row opens it; the button shows that it can. */
+#clients { padding-bottom: 1rem; }
+[id] { scroll-margin-top: 5rem; }
+.client { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color 0.15s ease; }
+.client + .client { margin-top: 1rem; }
+.client:hover, .client[open] { border-color: var(--accent); }
+.client summary { list-style: none; cursor: pointer; padding: 1.5rem; display: grid; gap: 1rem 2rem; align-items: center; border-radius: inherit; }
+.client summary::-webkit-details-marker { display: none; }
+.client h3 { margin: 0.35rem 0 0; }
+.client-quote { color: var(--text); font-style: italic; }
+.client-by { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.9rem; color: var(--muted); }
+.client-toggle { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; white-space: nowrap; }
+.client summary:hover .client-toggle { background: var(--accent-soft); }
+.client-toggle svg { transition: transform 0.2s ease; }
+.client[open] .client-toggle svg { transform: rotate(180deg); }
+.client .when-open, .client[open] .when-closed { display: none; }
+.client[open] .when-open { display: inline; }
+.client-body { padding: 0.5rem 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+.client-cols, .client-shots { display: grid; gap: 0 2.5rem; }
 .client h4 { margin: 1.25rem 0 0.4rem; }
+.client-body p { margin: 0 0 0.9rem; }
 .client ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-.client .shot img { max-width: 100%; height: auto; }
-.client .note { margin-top: 0; font-size: 0.95rem; }
+.client li { margin-bottom: 0.4rem; }
+.client .shot { margin: 1rem 0; }
+.client .shot img { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.client .note { margin: 0; font-size: 0.9rem; }
+@media (min-width: 900px) {
+  .client summary { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; }
+  .client-cols, .client-shots { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .client-toggle svg { transition: none; } }

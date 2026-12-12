@@ -100,6 +100,7 @@ def page(title, description, body, prefix, site):
     repo = ""
     if site.get("repo_url"):
         repo = f'<a href="{e(site["repo_url"])}">Source code</a>'
+    clients = f'<a href="{prefix}index.html#clients">Client work</a>' if site.get("client_work") else ""
     nav_links = "".join(x for x in (repo, contact) if x)
     return f"""<!doctype html>
 <html lang="en-GB" data-skin="glass" data-theme="dark">
@@ -117,7 +118,7 @@ def page(title, description, body, prefix, site):
 <header class="top">
 <div class="wrap top-inner">
 <a class="brand" href="{prefix}index.html">{e(site["owner_name"])}</a>
-<nav aria-label="Main"><a href="{prefix}index.html#work">Work</a><a href="{prefix}index.html#how">How a job runs</a>{nav_links}</nav>
+<nav aria-label="Main">{clients}<a href="{prefix}index.html#work">Samples</a><a href="{prefix}index.html#how">How a job runs</a>{nav_links}</nav>
 </div>
 </header>
 <main id="main">
@@ -152,6 +153,7 @@ def figure(p, i, up, sizes="(min-width: 1000px) 920px, 100vw"):
 
 
 def client_work(site):
+    """One closed <details> per client job: the closed row sells it, the open panel explains it."""
     jobs = site.get("client_work") or []
     if not jobs:
         return ""
@@ -160,21 +162,37 @@ def client_work(site):
         did = "".join(f"<li>{e(x)}</li>" for x in c["did"])
         shots = "".join(
             f"""<figure class="shot">
-<a href="assets/img/lucia-lodge-{s['n']}.jpg"><img src="assets/img/lucia-lodge-{s['n']}.jpg" srcset="assets/img/lucia-lodge-{s['n']}-sm.jpg 640w, assets/img/lucia-lodge-{s['n']}.jpg 1200w" sizes="(min-width: 1000px) 920px, 100vw" width="{s['w']}" height="{s['h']}" alt="{e(s['alt'])}" loading="lazy"></a>
-<figcaption>{e(s['alt'])}</figcaption>
+<a href="assets/img/lucia-lodge-{s['n']}.jpg"><img src="assets/img/lucia-lodge-{s['n']}-sm.jpg" width="{s['w']}" height="{s['h']}" alt="{e(s['alt'])}" loading="lazy"></a>
+<figcaption>{e(s['caption'])}. <a href="assets/img/lucia-lodge-{s['n']}.jpg" aria-label="{e(s['caption'])}, full size">Full size</a></figcaption>
 </figure>""" for s in c.get("shots", []))
-        out.append(f"""<article class="client">
-<p class="kind">{e(c['kind'])}</p>
-<h3>{e(c['title'])}</h3>
-<p><a href="{e(c['client_url'])}">{e(c['client'])}</a>, {e(c['where'])}. {e(c['status'])}</p>
-<p>{e(c['before'])}</p>
+        quote = ""
+        if c.get("quote"):
+            quote = (f'<span class="client-quote">&#8220;{e(c["quote"])}&#8221;'
+                     f'<span class="client-by">{e(c["quote_by"])}</span></span>')
+        out.append(f"""<details class="client">
+<summary>
+<span class="client-head"><span class="kind">{e(c['kind'])}</span>
+<h3>{e(c['client'])}: {e(c['title'][0].lower() + c['title'][1:])}</h3></span>
+{quote}
+<span class="btn client-toggle"><span class="when-closed">Show details</span><span class="when-open">Hide details</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</summary>
+<div class="client-body">
+<div class="client-cols">
+<div>
+<h4>The job</h4>
+<p><a href="{e(c['client_url'])}">{e(c['client'])}</a> is {e(c['where'])}. {e(c['before'])}</p>
+<p>{e(c['how'])}</p>
+<p>{e(c['after'])} {e(c['status'])}</p>
+</div>
+<div>
 <h4>What it does</h4>
 <ul>{did}</ul>
-<p>{e(c['how'])}</p>
-<p>{e(c['after'])}</p>
-{shots}
+</div>
+</div>
+<div class="client-shots">{shots}</div>
 <p class="note">{e(c.get('shots_note', ''))}</p>
-</article>""")
+</div>
+</details>""")
     return f"""<section id="clients" class="wrap section" aria-labelledby="clients-h">
 <h2 id="clients-h">Client work</h2>
 {chr(10).join(out)}
@@ -210,7 +228,7 @@ def build_home(site, projects):
 <div class="wrap">
 <p class="eyebrow">Freelance software</p>
 <h1>{e(site['tagline'])}</h1>
-<p class="lede">{"Below is a client job that is live, then three finished sample projects. " if site.get("client_work") else "Below are three finished sample projects. "}Each sample runs. Open the demo, read the output, then see how it is built and run.</p>
+<p class="lede">{"See a live client job, then open three finished sample projects." if site.get("client_work") else "Below are three finished sample projects you can open."}</p>
 {contact}
 </div>
 </section>
